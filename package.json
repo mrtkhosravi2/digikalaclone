@@ -1,0 +1,25 @@
+{
+  "name": "digikalaclone",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Digikala-like e-commerce platform (web + Android) built on Node.js",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev --workspace=@digikala/api",
+    "build:api": "npm run build --workspace=@digikala/api",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:migrate": "npm run prisma:migrate --workspace=@digikala/api",
+    "db:seed": "npm run prisma:seed --workspace=@digikala/api",
+    "db:studio": "npm run prisma:studio --workspace=@digikala/api",
+    "dev:web": "npm run dev --workspace=@digikala/web",
+    "build:web": "npm run build --workspace=@digikala/web"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
